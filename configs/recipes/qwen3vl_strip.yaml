@@ -1,0 +1,66 @@
+# Qwen3-VL 8B strip reader (step 10): the pinned public 4-bit base plus one adapter package per fold.
+# Inference settings; changing any value changes the outputs. Code: models/qwen3vl/.
+role: qwen3vl_strip
+family: qwen3vl
+view: strip                       # one image: the whole line (models/qwen3vl/render.py)
+
+base:
+  repo: unsloth/Qwen3-VL-8B-Instruct-unsloth-bnb-4bit
+  revision: b5b904c3fcdc7541adf2a2bb219b0ed95288c794
+  dir: unsloth--Qwen3-VL-8B-Instruct-unsloth-bnb-4bit@b5b904c3   # under weights/upstream/
+  licence: apache-2.0
+
+package:
+  format: adapter                 # weights/releases/<release>/qwen3vl_strip/f<k>/: adapter_model.safetensors,
+  folds: [0, 1, 2, 3, 4]          # adapter_config.json, README.md; loads on the base above, no merge
+
+adapter:
+  rank: 32
+  alpha: 32
+  dropout: 0
+  targets: attention and MLP projections of the vision tower and of the language model
+  full_modules:                   # trained in full, stored in the package, run in bfloat16
+    - model.visual.merger
+    - model.visual.deepstack_merger_list.0
+    - model.visual.deepstack_merger_list.1
+    - model.visual.deepstack_merger_list.2
+  layout_seed: 42                 # initial LoRA values of the empty layout; the package overwrites all of them
+
+render:
+  height: 160                     # aspect kept, width capped at 5120, Lanczos
+  width_cap: 5120
+  grid: 32                        # padded (never stretched) to multiples of 32 with the border median colour
+  resample: lanczos
+  pad_colour: border_median
+
+prompt: strip                     # models/qwen3vl/prompts.py: STRIP_PROMPT
+
+processor:                        # the base's processor; rendered images reach the model unresized
+  shortest_edge: 1024
+  longest_edge: 819200            # 160 x 5120 pixels
+  padding_side: left
+
+decode:
+  num_beams: 4
+  batch: 4                        # rows per generate call, in file order
+  max_new_tokens: 192
+  length_penalty: 1.0
+  sampling: false
+  context: 2048                   # prompt + new tokens must fit
+  seed: 20260811
+  guard:                          # only for rows that used all 192 new tokens:
+    max_period: 60                #   cut a repeated tail (period up to 60 characters, at least 3 repeats)
+    min_repeats: 3
+  fallback:                       # rows still at 192 tokens after the guard:
+    num_beams: 1                  #   greedy decode of the row's original batch of 4, in a fresh process
+    process: fresh
+  no_answer: the greedy fallback also uses all 192 new tokens
+
+warmup:                           # one forward pass in every decode process before decoding (models/qwen3vl/model.py)
+  images: generated               # four noise lines, no data: numpy default_rng(seed).integers(150, 256) per pixel
+  seed: 0
+  pixel_range: [150, 256]         # low inclusive, high exclusive
+  sizes: [[1100, 70], [1500, 100], [900, 60], [2200, 150]]    # width, height of the four lines
+  cut_fractions: [0.12, 0.27, 0.41, 0.55, 0.7, 0.86]          # nine-view: word cuts at these fractions of the width
+  target: warm up                 # assistant text of each warm-up example
+  precision: bf16_autocast        # no gradient, no update; adapter weights checked unchanged afterwards

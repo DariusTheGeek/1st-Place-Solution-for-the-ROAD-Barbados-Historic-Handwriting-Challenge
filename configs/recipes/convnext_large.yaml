@@ -1,0 +1,68 @@
+# Step 16: ConvNeXt-large CTC reader, five folds, greedy decoding without a language model.
+role: convnext_large
+weights: convnext_large/f{fold}   # under weights/releases/<release>/ (config.json + model_ema.safetensors)
+
+decode: greedy                    # best class per frame, merge repeats, drop blank (class 0)
+
+# Batching changes the numbers (rows in a batch are padded to its widest row and the
+# bidirectional LSTM reads the padding), so it is part of the recipe: the rows of one part
+# (all test rows, or the held-out rows of one fold) are sorted by resized width (stable) and
+# grouped while widest_width * rows <= width_budget and rows <= max_rows.
+batching:
+  order: resized_width
+  width_budget: 60000
+  max_rows: 32
+
+inference:
+  dtype: float32
+  autocast: false
+
+# Training (models/convnext/train.py, scripts/train/convnext_large.sh). Fold k trains on the
+# labelled rows of the other four folds, in ID order, and is checked on fold k's rows at the end.
+# Not part of the inference settings above (the prediction steps hash those only).
+training:
+  base:                                  # pinned public starting weights, weights/upstream/<name>/<file>
+    name: timm--convnext_large.fb_in22k_ft_in1k@dc2e53fa
+    file: model.safetensors
+    repo: timm/convnext_large.fb_in22k_ft_in1k
+    revision: dc2e53fad264aa1fb4e5940e0d1c9b79ac6e0854
+    bytes: 791103952
+    sha256: e70c6c68fbd2bc7a4151f6004553116f0787dd9c08162fcfced6064f9fe77cee
+  codec_sha256: 7bcbf81ab4796c8366e2b8b3d37dc805d9efc4ac2383bf97d0fcbe16c11f43c3   # sorted characters of Train.csv (81)
+  architecture:
+    backbone: convnext_large.fb_in22k_ft_in1k   # stem adapted to 1 channel by timm (sum of the RGB filters)
+    in_chans: 1
+    out_indices: [1, 3]
+    fused_dim: 512
+    lstm_hidden: 512
+    lstm_layers: 2
+    lstm_dropout: 0.1
+    count_head: true                     # word-count head trained alongside (not used for decoding)
+    count_classes: 41
+  geometry: {target_height: 128, width_cap: 4480, width_multiple: 224}
+  augmentation:                          # one generator per (seed, row, epoch), drawn in this order
+    first_epoch_unaugmented: false
+    stretch: {probability: 1.0, minimum: 0.94, maximum: 1.06}
+    contrast: {probability: 1.0, minimum: 0.85, maximum: 1.15}
+    brightness: {probability: 1.0, minimum: 0.88, maximum: 1.12}
+    gaussian_noise_std: {probability: 1.0, maximum: 4.0}
+  count_loss_weight: 1.0                 # loss = CTC (per row, mean over rows) + 1.0 x count cross-entropy
+  ctc_infeasible_row_fraction_max: 0.01
+  ctc_device: cpu                        # CTC loss and gradient on the CPU: repeatable (the CUDA gradient is not)
+  loop:
+    seed: 20260826
+    epochs: 30                           # 137 width batches per epoch on every fold -> 4,110 steps
+    base_lr: 0.0003                      # AdamW; the encoder uses base_lr x backbone_lr_scale
+    backbone_lr_scale: 0.1
+    weight_decay: 0.0001
+    warmup_rule: max(50, total_steps // 20)   # linear warmup, then cosine to 0
+    ema_decay: 0.999                     # the endpoint is the EMA of the weights after the last step
+    grad_clip_norm: 5.0
+    width_budget: 60000                  # rows per batch: widest resized width x rows <= budget
+    max_batch: 32
+    batch_quantum: 4
+    bf16: true                           # autocast; weights and optimizer state stay float32
+    deterministic: true                  # deterministic GPU algorithms: a run repeats exactly
+    checkpoint_every: 200
+    keep_checkpoints: 2
+    divergence_abort: {after_epoch: 5, ratio: 1.5}

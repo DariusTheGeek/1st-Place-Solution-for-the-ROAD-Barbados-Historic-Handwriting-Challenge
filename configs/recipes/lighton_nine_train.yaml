@@ -1,0 +1,52 @@
+# LightOnOCR-2 nine-view reader: training (models/lighton/train.py, scripts/train/lighton_nine.sh).
+# Kept apart from lighton_nine.yaml so editing training settings never changes the identity of inference
+# outputs. Rendering, prompts, processor settings and the evaluation decode come from lighton_nine.yaml.
+role: lighton_nine
+start: lightonai--LightOnOCR-2-1B-base@c1bc8eb6   # weights/upstream/<start>; files + SHA-256: artifacts/manifests/parts/lighton_nine.json "start"
+scope: full                     # vision encoder, vision projection and language model are all trained
+
+rows:                           # fold K: labelled rows of the other four folds only
+  lines: training_partition     # Train.csv order; nine images each
+  crops: true                   # then the fold's word crops (preprocessing/crops.py, crops/f<K>.jsonl), bank order; one image each
+  windows: aligner              # lines: six windows from the aligner's word boundaries (align/oof.jsonl, the
+                                # alignment the crop bank was built from), shared geometry preprocessing/views.py
+
+schedule:
+  epochs: 2
+  effective_batch: 8            # 8 micro-batches of one row, gradients accumulated; the last batch of an epoch may be short
+  micro_batch: 1
+  warmup_ratio: 0.045           # warmup updates = ceil(0.045 x updates), linear from 0
+  decay: cosine                 # to 0 at the last update; updates = epochs x ceil(rows / 8)
+
+optimizer:
+  name: adamw
+  learning_rate: 2.0e-5         # vision encoder and language model
+  projection_learning_rate: 1.0e-5
+  betas: [0.9, 0.95]
+  eps: 1.0e-8
+  weight_decay: 0.01            # every parameter
+  gradient_clip: 1.0            # global norm
+
+precision: bf16_autocast_fp32_weights   # float32 weights, gradients and optimizer moments; no loss scaling
+attention: eager
+gradient_checkpointing: true    # decoder and vision layers, plus one checkpoint per image in the vision pass
+loss: answer_tokens             # cross-entropy on the answer tokens and the end token only, summed over the
+                                # 8 micro-batches and divided by their answer-token count
+
+augmentation:                   # applied per rendered image after rendering, keyed by (runtime seed, row and image, epoch)
+  epochs: [1]                   # the second epoch only
+  probability: 0.5              # each of the three, independently
+  contrast: [0.85, 1.15]
+  brightness: [0.90, 1.10]
+  rotation_degrees: [-1.5, 1.5] # bicubic, same size, filled with the image's border median colour
+
+seeds:
+  runtime: 20260811             # Python, NumPy and torch seeds; augmentation key
+  data_order: 42                # epoch e visits rows in torch.randperm(rows) order, generator seed 42 + e
+  init: 42                      # set before training starts (a full fine-tune creates no new weights)
+
+checkpoint_every: 20            # updates; also after the third update of every process, at the last update and on SIGTERM
+keep_checkpoints: 2
+
+evaluation:                     # after the last update: fold K's held-out rows, inference decode of lighton_nine.yaml,
+  rows: held_out                # windows from step 02's predicted cuts (cuts/oof.jsonl), as at inference

@@ -1,0 +1,187 @@
+{
+  "schema": 1,
+  "role": "segmenter",
+  "release": "bundle-001",
+  "format": "full",
+  "base": {
+    "kind": "architecture only",
+    "library": "timm",
+    "architecture": "convnext_large.fb_in22k_ft_in1k",
+    "downloads": false
+  },
+  "loader": {
+    "module": "models.segmenter.model",
+    "functions": {
+      "ctc_reader": "models.convnext.model.load_reader",
+      "gap_finder": "models.segmenter.model.load_gap_finder"
+    },
+    "settings": {
+      "dtype": "float32",
+      "autocast": false,
+      "strict": true,
+      "batch_rows": 1
+    }
+  },
+  "models": [
+    {
+      "name": "count_short",
+      "kind": "ctc_reader",
+      "files": [
+        {
+          "path": "segmenter/count_short/model_ema.safetensors",
+          "bytes": 835489596,
+          "sha256": "61da3b209e516662b6bfe0a6f635f571dbedc0e1611d3db11ca68b08177e3c0a",
+          "format": "safetensors",
+          "tensors": 368,
+          "tensors_sha256": "fd85d1566c67a40b333b82c1f7687975fcda73a772a3f517286ab20796a8bc80"
+        },
+        {
+          "path": "segmenter/count_short/config.json",
+          "bytes": 1759,
+          "sha256": "e491c35703285e30da7263ed7da2d44cbeddea06a414d1718d0f7a4be5e3bac2",
+          "format": "json"
+        }
+      ]
+    },
+    {
+      "name": "count_tall",
+      "kind": "ctc_reader",
+      "files": [
+        {
+          "path": "segmenter/count_tall/model_ema.safetensors",
+          "bytes": 835489596,
+          "sha256": "b4386916604b595df12ee1c68a4f4a82a9f6e574aca74db81f3a697d49dd9e1b",
+          "format": "safetensors",
+          "tensors": 368,
+          "tensors_sha256": "42594a4b7852a373d0323c3569dbfa1a7f8439b557941da8db3fe6a607b68073"
+        },
+        {
+          "path": "segmenter/count_tall/config.json",
+          "bytes": 1759,
+          "sha256": "38d5b9dae843fabf7d7add99f433a5f8358155f021e8d9981faeab32ce1cc08d",
+          "format": "json"
+        }
+      ]
+    },
+    {
+      "name": "gap_f0",
+      "kind": "gap_finder",
+      "files": [
+        {
+          "path": "segmenter/gap_f0/model_ema.safetensors",
+          "bytes": 792315060,
+          "sha256": "ab5537a2986e8fbd58101259d6cd6c5dcc5fdff4411c9743fb984875e4f9e497",
+          "format": "safetensors",
+          "tensors": 350,
+          "tensors_sha256": "b36de48cbd80f5ee2ed648dca7f62a267ddb663b9564398e1971dd0f6a40bc11"
+        },
+        {
+          "path": "segmenter/gap_f0/config.json",
+          "bytes": 713,
+          "sha256": "f60a1e751b667b62eee09cff26aaff01d2d28a534f0c0112bc5172af07653a38",
+          "format": "json"
+        }
+      ]
+    },
+    {
+      "name": "gap_f1",
+      "kind": "gap_finder",
+      "files": [
+        {
+          "path": "segmenter/gap_f1/model_ema.safetensors",
+          "bytes": 792315060,
+          "sha256": "de767662ca66d8f149902b819e907a6b159dc3be05a331e0bb05e8e83849f8e7",
+          "format": "safetensors",
+          "tensors": 350,
+          "tensors_sha256": "16519ac190fe2ed09e49fbe91c3f64a028e54ba769009bc3b7308bac29c767f1"
+        },
+        {
+          "path": "segmenter/gap_f1/config.json",
+          "bytes": 713,
+          "sha256": "48c3898ed9cce33feecd371b7adaeae6bc682447cc35f61c61c1e9674cb0b51a",
+          "format": "json"
+        }
+      ]
+    },
+    {
+      "name": "gap_f2",
+      "kind": "gap_finder",
+      "files": [
+        {
+          "path": "segmenter/gap_f2/model_ema.safetensors",
+          "bytes": 792315060,
+          "sha256": "4f604a6a6dc00bf754e51637a1d52775c81874da4fbbe8789def8c980b4338e9",
+          "format": "safetensors",
+          "tensors": 350,
+          "tensors_sha256": "8950585b96bf92a723dc31e2eb4ccbd3b5a831b779fd947bea25bf48f6717db1"
+        },
+        {
+          "path": "segmenter/gap_f2/config.json",
+          "bytes": 713,
+          "sha256": "8c11be83fa7761e6b7b19dc79e936311bba4d187db1723cf93a11cf12bda49ff",
+          "format": "json"
+        }
+      ]
+    },
+    {
+      "name": "gap_f3",
+      "kind": "gap_finder",
+      "files": [
+        {
+          "path": "segmenter/gap_f3/model_ema.safetensors",
+          "bytes": 792315060,
+          "sha256": "6bdbf8b678c991727bbace56648bc413402f3478737e8c8796f60f4d0afc9dcb",
+          "format": "safetensors",
+          "tensors": 350,
+          "tensors_sha256": "cd8a60d66330877506ad19d2345f5b8f3551ef217ec6666ef4bfdfa2ebfea5e5"
+        },
+        {
+          "path": "segmenter/gap_f3/config.json",
+          "bytes": 713,
+          "sha256": "6bb538effb7eba0842015c7ad19c82cc8c5eb7a535db09563d0a540d657f366a",
+          "format": "json"
+        }
+      ]
+    },
+    {
+      "name": "gap_f4",
+      "kind": "gap_finder",
+      "files": [
+        {
+          "path": "segmenter/gap_f4/model_ema.safetensors",
+          "bytes": 792315060,
+          "sha256": "783efbe47c07bbe9179e8ef966f29ffccd770a26600244540f8f0b5d3a3ea840",
+          "format": "safetensors",
+          "tensors": 350,
+          "tensors_sha256": "e8498c3e5d11724135d3ffc737156b47697b80e2a676eb72f1bb36670a35bc12"
+        },
+        {
+          "path": "segmenter/gap_f4/config.json",
+          "bytes": 713,
+          "sha256": "0b399d0039cc42c20359759d7e16f240c3bc0797578f9a8a2bd448a3ab6e6b70",
+          "format": "json"
+        }
+      ]
+    }
+  ],
+  "upstream": [
+    {
+      "name": "timm--convnext_large.fb_in22k_ft_in1k@dc2e53fa",
+      "repo": "timm/convnext_large.fb_in22k_ft_in1k",
+      "revision": "dc2e53fad264aa1fb4e5940e0d1c9b79ac6e0854",
+      "licence": "apache-2.0",
+      "used_by": "training",
+      "note": "public starting weights for training; inference never downloads or reads them",
+      "files": [
+        {
+          "path": "model.safetensors",
+          "bytes": 791103952,
+          "sha256": "e70c6c68fbd2bc7a4151f6004553116f0787dd9c08162fcfced6064f9fe77cee",
+          "tensors": 344,
+          "tensors_sha256": "44304c70a60e9be1eca3e987e125f7adee4a096fb9eb45c88ac712071c14a957",
+          "format": "safetensors"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+data/images/
+weights/
+outputs/runs/
+.venvs/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/images.zip
+data/images.zip.part
+data/.images-unpack/
+
+outputs/delivery/
+artifacts/manifests/*.json
+!artifacts/manifests/bundle-001.json
+artifacts/manifests/*/
+!artifacts/manifests/parts/
+data/.images-*/

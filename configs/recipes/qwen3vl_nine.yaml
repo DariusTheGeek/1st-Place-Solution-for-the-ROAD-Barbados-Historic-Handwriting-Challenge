@@ -1,0 +1,73 @@
+# Qwen3-VL 8B nine-view reader (step 11): the pinned public 4-bit base plus one adapter package per fold.
+# Inference settings; changing any value changes the outputs. Code: models/qwen3vl/.
+# Needs the window geometry of each row (outputs/runs/<release>/views/<part>.jsonl, written by step 03).
+role: qwen3vl_nine
+family: qwen3vl
+view: nine                        # overview, six windows, two filtered lines (models/qwen3vl/render.py)
+
+base:
+  repo: unsloth/Qwen3-VL-8B-Instruct-unsloth-bnb-4bit
+  revision: b5b904c3fcdc7541adf2a2bb219b0ed95288c794
+  dir: unsloth--Qwen3-VL-8B-Instruct-unsloth-bnb-4bit@b5b904c3   # under weights/upstream/
+  licence: apache-2.0
+
+package:
+  format: adapter                 # weights/releases/<release>/qwen3vl_nine/f<k>/: adapter_model.safetensors,
+  folds: [0, 1, 2, 3, 4]          # adapter_config.json, README.md; loads on the base above, no merge
+
+adapter:
+  rank: 32
+  alpha: 32
+  dropout: 0
+  targets: attention and MLP projections of the vision tower and of the language model
+  full_modules:                   # trained in full, stored in the package, run in bfloat16
+    - model.visual.merger
+    - model.visual.deepstack_merger_list.0
+    - model.visual.deepstack_merger_list.1
+    - model.visual.deepstack_merger_list.2
+  layout_seed: 42                 # initial LoRA values of the empty layout; the package overwrites all of them
+
+render:
+  overview: {height: 160, width_cap: 5120}       # image 1: the whole line, as the strip view
+  windows:                                       # images 2-7: full-height crops on word boundaries
+    method: balanced6                            # preprocessing/views.py
+    count: 6
+    overlap: 0.35
+    height: 320
+    width_cap: 1280
+  filters: [illumination_flat, ink_residual]     # images 8-9, computed on the full-resolution line,
+  filter_view: {height: 160, width_cap: 5120}    # rendered as strip views
+  grid: 32                                       # every image padded to multiples of 32
+  resample: lanczos
+
+prompt: nine                      # models/qwen3vl/prompts.py: nine_prompt(6)
+
+processor:                        # the base's processor; rendered images reach the model unresized
+  shortest_edge: 1024
+  longest_edge: 8388608           # 4096 x 2048 pixels per image
+  padding_side: left
+
+decode:
+  num_beams: 4
+  batch: 4                        # rows per generate call, in file order
+  max_new_tokens: 192
+  length_penalty: 1.0
+  sampling: false
+  context: 8192                   # prompt (nine images) + new tokens must fit
+  seed: 20260811
+  guard:                          # only for rows that used all 192 new tokens:
+    max_period: 60                #   cut a repeated tail (period up to 60 characters, at least 3 repeats)
+    min_repeats: 3
+  fallback:                       # rows still at 192 tokens after the guard:
+    num_beams: 1                  #   greedy decode of the row's original batch of 4, in a fresh process
+    process: fresh
+  no_answer: the greedy fallback also uses all 192 new tokens
+
+warmup:                           # one forward pass in every decode process before decoding (models/qwen3vl/model.py)
+  images: generated               # four noise lines, no data: numpy default_rng(seed).integers(150, 256) per pixel
+  seed: 0
+  pixel_range: [150, 256]         # low inclusive, high exclusive
+  sizes: [[1100, 70], [1500, 100], [900, 60], [2200, 150]]    # width, height of the four lines
+  cut_fractions: [0.12, 0.27, 0.41, 0.55, 0.7, 0.86]          # nine-view: word cuts at these fractions of the width
+  target: warm up                 # assistant text of each warm-up example
+  precision: bf16_autocast        # no gradient, no update; adapter weights checked unchanged afterwards

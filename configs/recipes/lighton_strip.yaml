@@ -1,0 +1,43 @@
+# LightOnOCR-2 single-strip reader (step 14). Inference settings; changing any value changes the outputs.
+role: lighton_strip
+family: lighton
+view: strip                     # one image per row
+
+package:
+  format: full                  # complete checkpoint: vision encoder, vision projection, language model
+  dtype: float32                # weights stay float32; forward passes run under bfloat16 autocast
+
+render:                         # models/lighton/render.py
+  height: 160                   # resize to this height, keep the aspect ratio
+  width_cap: 5120               # ... unless the width would exceed this
+  grid: 28                      # pad (never stretch) to a multiple of 14-pixel patches x 2 spatial merge
+  resample: lanczos
+  pad_colour: border_median     # median colour of the resized image's border
+
+processor:
+  longest_edge: 5152            # image processor limit; rendered images always fit, so it never resizes
+  vision_image_size: 5152       # vision encoder position range (config.vision_config.image_size)
+
+decode:                         # models/lighton/model.py
+  num_beams: 4
+  physical_batch: 1             # one row per forward pass
+  max_new_tokens: 256
+  length_penalty: 1.0
+  early_stopping: false
+  sampling: false
+  precision: bf16_autocast_fp32_weights
+  attention: eager
+  context_limit: 16384          # prompt + answer budget; truncation is never allowed
+  repetition_guard:             # applied only to answers that hit max_new_tokens
+    max_period: 60
+    min_repeats: 3
+  repair:                       # answers still unfinished after the guard: decode again greedily
+    num_beams: 1
+    max_new_tokens: 512
+    physical_batch: 1
+
+determinism:
+  cublas_workspace_config: ":4096:8"
+  deterministic_algorithms: true
+  tf32: false
+  cpu_threads: 1

@@ -1,0 +1,44 @@
+{
+  "selected_seed": 130363,
+  "candidate_seeds": [
+    824,
+    1601,
+    2718,
+    31415,
+    65537,
+    104729,
+    130363,
+    196613
+  ],
+  "groups": 4074,
+  "group_relations": [
+    "exact normalized target",
+    "conservative visual duplicate component"
+  ],
+  "selection": "minimum weighted imbalance of grouped stratified candidates using training text and image statistics",
+  "official_train_only": true,
+  "test_rows_used": false,
+  "leaderboard_used": false,
+  "groups_sha256": "6611b9165ab2f45403a57dff9423f5196979fabebe4bfe753996e6d8ce4e8808",
+  "membership_sha256": "eb0e3b44ef655a2154c757f401372ed1091d70ee3a797f4872f3eddeacf011e3",
+  "generation": {
+    "code": "preprocessing/folds.py",
+    "recipe": "configs/recipes/folds.yaml",
+    "environment": "seg",
+    "command": ".venvs/seg/bin/python -m preprocessing.folds --output /tmp/road-folds --verify-frozen",
+    "code_sha256": "644dc2648e183871528bee9b2b15e1b49a406f58860a62f08bebb1029c91dfa8",
+    "recipe_sha256": "733d844ef3b9a4d1a5e257a1aefe1b0c5aea18052a735c0e8a07f7b8e8803409",
+    "environment_lock_sha256": "a680b33ebcafb301cbc35917255042c42db9000c8e46643532d1b9423d057ae4",
+    "inputs": [
+      "data/Train.csv",
+      "data/images/<training ID>.jpg"
+    ],
+    "train_csv_sha256": "6e765f7368f3ddcc9b716f7e9da5263c3adf23808d6c5fa9b767d296a3b0fda0",
+    "training_images_sha256": "6f5e52a6cc77319fb461553144852c142c774301bd13b5bb3ac55db7cbbe11b9",
+    "normalization": "NFKC, whitespace collapse and casefold for grouping only; original labels are unchanged",
+    "visual_grouping": "connected components of exact image SHA-256 matches or pairs with both 64-bit pHash and dHash Hamming distances <= 4",
+    "stratification": "eight character-count quantiles combined with digit and punctuation flags; rare strata back off below 15 rows",
+    "fold_zero_selection": "lowest balance score within the selected assignment",
+    "verification": "membership.csv and groups.csv reproduced byte for byte from official training images and transcripts"
+  }
+}

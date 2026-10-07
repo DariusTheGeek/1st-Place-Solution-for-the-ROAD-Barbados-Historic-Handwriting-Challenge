@@ -1,0 +1,41 @@
+# Kraken PP-OCRv6 medium CTC line reader (role kraken_medium): inference recipe.
+# The five folds share every setting below; only the checkpoint and, for held-out rows, the
+# language model differ. Changing any value changes the recipe hash written into each output sidecar.
+role: kraken_medium
+
+weights:
+  dir: kraken_medium            # weights/releases/<release>/kraken_medium/f<k>/
+  model: model.safetensors      # complete checkpoint, kraken safetensors format, codec in its header
+  codec: codec.json             # the same codec as readable JSON; must equal the checkpoint's
+  config: config.json           # architecture and preprocessing summary; checked against this recipe
+
+model:                          # the class count is the checkpoint's own (CTC blank = class 0); config.json
+                                # and codec.json must agree with it
+  architecture: PPOCRv6Model    # kraken 7.1.1 (kraken.lib.ppocr)
+  variant: medium
+
+preprocess:
+  color: RGB
+  height: 160                   # aspect-preserving Lanczos resize (kraken ImageInputTransforms)
+  horizontal_pad: 16            # white columns on both sides before inversion
+  width_multiple: 8             # right zero padding after inversion
+  max_width: 32768              # wider inputs fail loudly; nothing is cropped
+  batch: 1                      # one line per forward pass
+
+inference:
+  precision: bf16               # bfloat16 autocast on CUDA; float32 weights and log-softmax
+  batch_norm: running statistics as saved (eval mode)
+  deterministic: true           # deterministic kernels, no TF32
+
+decode:
+  method: ctc prefix beam search with character language-model fusion (models/kenlm/fusion.py)
+  beam: 64
+  frame_topk: 6
+  prune: -11.0                  # natural-log probability floor per frame candidate
+  lm_alpha: 0.8
+  length_bonus: 2.0
+  nbest: 25
+  space_token: "▁"
+  language_models:              # files in artifacts/lm/ (configs/kenlm.yaml)
+    test: char6_all
+    oof: char6_f{fold}

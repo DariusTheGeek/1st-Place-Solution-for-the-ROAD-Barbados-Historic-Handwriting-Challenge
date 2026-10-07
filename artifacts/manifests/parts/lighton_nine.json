@@ -1,0 +1,335 @@
+{
+  "role": "lighton_nine",
+  "release": "bundle-001",
+  "family": "lighton",
+  "format": "full",
+  "description": "LightOnOCR-2 complete checkpoint (vision encoder, vision projection, language model), float32 safetensors in three shards; loads without any other weights",
+  "base": null,
+  "start": {
+    "use": "training",
+    "name": "lightonai--LightOnOCR-2-1B-base@c1bc8eb6",
+    "dir": "weights/upstream/lightonai--LightOnOCR-2-1B-base@c1bc8eb6",
+    "repo": "lightonai/LightOnOCR-2-1B-base",
+    "revision": "c1bc8eb6625be7b34178ff53481b242f7b8ffcb8",
+    "licence": "apache-2.0",
+    "dtype": "bfloat16",
+    "downloads": true,
+    "note": "public upstream checkpoint every training run of this role starts from; inference never reads it",
+    "files": {
+      "chat_template.jinja": {
+        "bytes": 720,
+        "sha256": "0942a43ee0ba48a608814e0b40ac9cb70bcc29ea72f19c84b1bf2597f05aa2bd",
+        "upstream_check": {
+          "git_blob_sha1": "0c27424f10adf7009c9b85b96f70ac4a38f6a489"
+        }
+      },
+      "config.json": {
+        "bytes": 2363,
+        "sha256": "43b62f9ec0a7207f67fd032f7ef9719fa8b6b44d7b3cf20fbc2346329493ff3a",
+        "upstream_check": {
+          "git_blob_sha1": "946a7b032b6dd85ac86d4e2e499fa3dcc5c94b2c"
+        }
+      },
+      "generation_config.json": {
+        "bytes": 219,
+        "sha256": "7d2566b271454af41e9ebc28851888e1ec7ca33a53fe644dac207856df952981",
+        "upstream_check": {
+          "git_blob_sha1": "601f1694ec89f0f0a9a7e18aaad8ec2dd798b16f"
+        }
+      },
+      "model.safetensors": {
+        "bytes": 2011367489,
+        "sha256": "ac7dee24080b79e89503cec942f7500c04f2b2dd2e7f4d50000ae0ad41578438",
+        "upstream_check": {
+          "sha256": "ac7dee24080b79e89503cec942f7500c04f2b2dd2e7f4d50000ae0ad41578438"
+        }
+      },
+      "processor_config.json": {
+        "bytes": 1023,
+        "sha256": "5292a61a089835ec6884836e3896bba1fc571c60df872e3ca9eb45bd3288910d",
+        "upstream_check": {
+          "git_blob_sha1": "7ecc6bf29bc2a09112a59b0a87b14db19e8f93dd"
+        }
+      },
+      "tokenizer.json": {
+        "bytes": 11422822,
+        "sha256": "f54b55fa0c3aba0c91ce09ea79ae4e62da24e2a1a630f96c4bae34aba25e234a",
+        "upstream_check": {
+          "sha256": "f54b55fa0c3aba0c91ce09ea79ae4e62da24e2a1a630f96c4bae34aba25e234a"
+        }
+      },
+      "tokenizer_config.json": {
+        "bytes": 5562,
+        "sha256": "31f5876fbfe2bba0d931d540b84f4ffa03eb7c364d31858c38d1bf2c2fff97f3",
+        "upstream_check": {
+          "git_blob_sha1": "ed6efd44665050f7a741c4ca97733494bbb40568"
+        }
+      }
+    },
+    "bytes": 2022800198,
+    "tensors": 532,
+    "tensor_sha256": "98633170beb00840efa5218923d4cfded0ff1af7f0a090c8c03f34716c7941b1"
+  },
+  "loader": {
+    "class": "LightOnOcrForConditionalGeneration",
+    "processor": "LightOnOcrProcessor",
+    "dtype": "float32",
+    "autocast": "bfloat16",
+    "attention": "eager",
+    "processor_longest_edge": 5152,
+    "vision_image_size": 5152,
+    "fix_mistral_regex": false,
+    "local_files_only": true,
+    "transformers": "5.17.0",
+    "torch": "2.10.0+cu128"
+  },
+  "recipe": "configs/recipes/lighton_nine.yaml",
+  "folds": {
+    "0": {
+      "path": "weights/releases/bundle-001/lighton_nine/f0",
+      "files": {
+        "chat_template.jinja": {
+          "bytes": 720,
+          "sha256": "0942a43ee0ba48a608814e0b40ac9cb70bcc29ea72f19c84b1bf2597f05aa2bd"
+        },
+        "config.json": {
+          "bytes": 2392,
+          "sha256": "bee6147f9370362714523dbe0d1a71de9a7a0836480b35f95360a9a3c635a657"
+        },
+        "generation_config.json": {
+          "bytes": 212,
+          "sha256": "7395b32e20d7d1453e77764c9155f533c4d185326720748bd210c6122b0c9ead"
+        },
+        "model-00001-of-00003.safetensors": {
+          "bytes": 1994101032,
+          "sha256": "a5d1ac6ad2340f8485abbcc3fdfd8f664237fb066d1eef35cf14a9afb8fa9ada"
+        },
+        "model-00002-of-00003.safetensors": {
+          "bytes": 1986609728,
+          "sha256": "613910e0fd4212fcc4c3aec39bd79e4461688f88d57e7376f361f718056ce075"
+        },
+        "model-00003-of-00003.safetensors": {
+          "bytes": 41952000,
+          "sha256": "7f5ccf25506d31fd25cd429d29dacedcb3e1bc3b8eafcfcc31eaaf2d8d9c8442"
+        },
+        "model.safetensors.index.json": {
+          "bytes": 54553,
+          "sha256": "3e464c3c7232b2c36b225de9fe658f8275f5252c1e3162b759209b83939bb60d"
+        },
+        "processor_config.json": {
+          "bytes": 633,
+          "sha256": "c60f57a863304e885c30fd2d8865606382b04bdeb99e1008e64b57f7f8d3384c"
+        },
+        "tokenizer.json": {
+          "bytes": 11422654,
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+        },
+        "tokenizer_config.json": {
+          "bytes": 833,
+          "sha256": "42e571f33c6b938522b3deca7e45357fc7b5a24c10dfb33302b14d86b943fd51"
+        }
+      },
+      "bytes": 4034144757,
+      "tensors": 532,
+      "tensor_sha256": "10d1dc38c9ac2154d7e8527ea6e2fdcea76ca136520c386068354bfe0c1513fc",
+      "state_sha256": "208556eb89a3243fe61cb384081205736036dd243b9a70cf99db142097a85555"
+    },
+    "1": {
+      "path": "weights/releases/bundle-001/lighton_nine/f1",
+      "files": {
+        "chat_template.jinja": {
+          "bytes": 720,
+          "sha256": "0942a43ee0ba48a608814e0b40ac9cb70bcc29ea72f19c84b1bf2597f05aa2bd"
+        },
+        "config.json": {
+          "bytes": 2392,
+          "sha256": "bee6147f9370362714523dbe0d1a71de9a7a0836480b35f95360a9a3c635a657"
+        },
+        "generation_config.json": {
+          "bytes": 212,
+          "sha256": "7395b32e20d7d1453e77764c9155f533c4d185326720748bd210c6122b0c9ead"
+        },
+        "model-00001-of-00003.safetensors": {
+          "bytes": 1994101032,
+          "sha256": "ca84e266d3b6e49076ed2152fb6958e8600669641e853cb86089bda956dd70a5"
+        },
+        "model-00002-of-00003.safetensors": {
+          "bytes": 1986609728,
+          "sha256": "31af06ae1e695c93eb2f92a0abc33ec31b2e314ffed217ad768ec87508da1381"
+        },
+        "model-00003-of-00003.safetensors": {
+          "bytes": 41952000,
+          "sha256": "cdbcc747d2b9b058616244eca5368746274baffbf04990f30b94882e25fb93c5"
+        },
+        "model.safetensors.index.json": {
+          "bytes": 54553,
+          "sha256": "3e464c3c7232b2c36b225de9fe658f8275f5252c1e3162b759209b83939bb60d"
+        },
+        "processor_config.json": {
+          "bytes": 633,
+          "sha256": "c60f57a863304e885c30fd2d8865606382b04bdeb99e1008e64b57f7f8d3384c"
+        },
+        "tokenizer.json": {
+          "bytes": 11422654,
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+        },
+        "tokenizer_config.json": {
+          "bytes": 833,
+          "sha256": "42e571f33c6b938522b3deca7e45357fc7b5a24c10dfb33302b14d86b943fd51"
+        }
+      },
+      "bytes": 4034144757,
+      "tensors": 532,
+      "tensor_sha256": "aba20f247053477c13219fe75f77e94dcd842f7a1739cada4a1f9f09100c9144",
+      "state_sha256": "77b78143f5b7ab60bd6bf88a818a26e67456d806264a083b93972915edc3f232"
+    },
+    "2": {
+      "path": "weights/releases/bundle-001/lighton_nine/f2",
+      "files": {
+        "chat_template.jinja": {
+          "bytes": 720,
+          "sha256": "0942a43ee0ba48a608814e0b40ac9cb70bcc29ea72f19c84b1bf2597f05aa2bd"
+        },
+        "config.json": {
+          "bytes": 2392,
+          "sha256": "bee6147f9370362714523dbe0d1a71de9a7a0836480b35f95360a9a3c635a657"
+        },
+        "generation_config.json": {
+          "bytes": 212,
+          "sha256": "7395b32e20d7d1453e77764c9155f533c4d185326720748bd210c6122b0c9ead"
+        },
+        "model-00001-of-00003.safetensors": {
+          "bytes": 1994101032,
+          "sha256": "964d3d913cce7db06f69cef99b41cd7c41a16139c23616c92f23d796322c94c8"
+        },
+        "model-00002-of-00003.safetensors": {
+          "bytes": 1986609728,
+          "sha256": "767e6ada854229df9cc07a86857f097147ca74bab2e71fe2fccce76dee4c8f2d"
+        },
+        "model-00003-of-00003.safetensors": {
+          "bytes": 41952000,
+          "sha256": "6064218b72f52566fb5324312d1321e3c887d63b761f92a367b7bc74e8f827e2"
+        },
+        "model.safetensors.index.json": {
+          "bytes": 54553,
+          "sha256": "3e464c3c7232b2c36b225de9fe658f8275f5252c1e3162b759209b83939bb60d"
+        },
+        "processor_config.json": {
+          "bytes": 633,
+          "sha256": "c60f57a863304e885c30fd2d8865606382b04bdeb99e1008e64b57f7f8d3384c"
+        },
+        "tokenizer.json": {
+          "bytes": 11422654,
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+        },
+        "tokenizer_config.json": {
+          "bytes": 833,
+          "sha256": "42e571f33c6b938522b3deca7e45357fc7b5a24c10dfb33302b14d86b943fd51"
+        }
+      },
+      "bytes": 4034144757,
+      "tensors": 532,
+      "tensor_sha256": "bfa73ebb8ee6b8b7636e2e141a03722f8d73a8d5ffe6e3dad7a1ab3cb7c86154",
+      "state_sha256": "0a94d716369cf1574e209ff179d4dde9d8c43f19c1c715c3b9efa40cef6c0194"
+    },
+    "3": {
+      "path": "weights/releases/bundle-001/lighton_nine/f3",
+      "files": {
+        "chat_template.jinja": {
+          "bytes": 720,
+          "sha256": "0942a43ee0ba48a608814e0b40ac9cb70bcc29ea72f19c84b1bf2597f05aa2bd"
+        },
+        "config.json": {
+          "bytes": 2392,
+          "sha256": "bee6147f9370362714523dbe0d1a71de9a7a0836480b35f95360a9a3c635a657"
+        },
+        "generation_config.json": {
+          "bytes": 212,
+          "sha256": "7395b32e20d7d1453e77764c9155f533c4d185326720748bd210c6122b0c9ead"
+        },
+        "model-00001-of-00003.safetensors": {
+          "bytes": 1994101032,
+          "sha256": "c285b2ead0ddf4a376efcdeb2930886eb449c7a40414fafb1f55613074476aca"
+        },
+        "model-00002-of-00003.safetensors": {
+          "bytes": 1986609728,
+          "sha256": "499d5436b623ede3c5eae2bd2fea757d636408892a166916b019d8eb01bd7765"
+        },
+        "model-00003-of-00003.safetensors": {
+          "bytes": 41952000,
+          "sha256": "9d8873b107607cd2bd2c4a7859830afea53112e5ed1b89aabcb78994805f3524"
+        },
+        "model.safetensors.index.json": {
+          "bytes": 54553,
+          "sha256": "3e464c3c7232b2c36b225de9fe658f8275f5252c1e3162b759209b83939bb60d"
+        },
+        "processor_config.json": {
+          "bytes": 633,
+          "sha256": "c60f57a863304e885c30fd2d8865606382b04bdeb99e1008e64b57f7f8d3384c"
+        },
+        "tokenizer.json": {
+          "bytes": 11422654,
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+        },
+        "tokenizer_config.json": {
+          "bytes": 833,
+          "sha256": "42e571f33c6b938522b3deca7e45357fc7b5a24c10dfb33302b14d86b943fd51"
+        }
+      },
+      "bytes": 4034144757,
+      "tensors": 532,
+      "tensor_sha256": "acbc3e352ba858e51ec5929f6244f4a3e9b463cee28d8ab3629b9f7f80e6d1c8",
+      "state_sha256": "f7a8d02e0e086e08941f23ff8bf9714c56e41ffb36226e50ea2c29a8f99bc69c"
+    },
+    "4": {
+      "path": "weights/releases/bundle-001/lighton_nine/f4",
+      "files": {
+        "chat_template.jinja": {
+          "bytes": 720,
+          "sha256": "0942a43ee0ba48a608814e0b40ac9cb70bcc29ea72f19c84b1bf2597f05aa2bd"
+        },
+        "config.json": {
+          "bytes": 2392,
+          "sha256": "bee6147f9370362714523dbe0d1a71de9a7a0836480b35f95360a9a3c635a657"
+        },
+        "generation_config.json": {
+          "bytes": 212,
+          "sha256": "7395b32e20d7d1453e77764c9155f533c4d185326720748bd210c6122b0c9ead"
+        },
+        "model-00001-of-00003.safetensors": {
+          "bytes": 1994101032,
+          "sha256": "86c3f4d19c3c2e7ea71f40ac5c3f11e4f38ec77ed8f9972d3258435b4622fd8e"
+        },
+        "model-00002-of-00003.safetensors": {
+          "bytes": 1986609728,
+          "sha256": "d6fcfa695dd236335eba27812b5d34a0f4df6b06b79e1d79a682fef2fcd90c62"
+        },
+        "model-00003-of-00003.safetensors": {
+          "bytes": 41952000,
+          "sha256": "d597b780024ae9943dd80a7e2b9fccd6b607c3a6b85c2c479cb1617715f7aa19"
+        },
+        "model.safetensors.index.json": {
+          "bytes": 54553,
+          "sha256": "3e464c3c7232b2c36b225de9fe658f8275f5252c1e3162b759209b83939bb60d"
+        },
+        "processor_config.json": {
+          "bytes": 633,
+          "sha256": "c60f57a863304e885c30fd2d8865606382b04bdeb99e1008e64b57f7f8d3384c"
+        },
+        "tokenizer.json": {
+          "bytes": 11422654,
+          "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+        },
+        "tokenizer_config.json": {
+          "bytes": 833,
+          "sha256": "42e571f33c6b938522b3deca7e45357fc7b5a24c10dfb33302b14d86b943fd51"
+        }
+      },
+      "bytes": 4034144757,
+      "tensors": 532,
+      "tensor_sha256": "00d8d4a842d80333249f8b38af68d76ea2f54d73a09b85457a3d7b7ab78225ee",
+      "state_sha256": "aa5ffe0882840dd5ee2645d54516b6106880206bd56c10de71849e8f5ea48168"
+    }
+  },
+  "bytes": 20170723785
+}

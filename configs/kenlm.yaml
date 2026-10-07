@@ -1,0 +1,13 @@
+# Character 6-gram language models built from data/Train.csv by models/kenlm/build.py.
+# Held-out rows of fold k are decoded with char6_f<k> (built without fold k); test rows with char6_all.
+order: 6
+unit: character
+space_token: "▁"
+estimator: interpolated modified Kneser-Ney
+models:
+  char6_f0:  {held_out_fold: 0,    lines: 3278, sha256: 7b93657084d812333221788095b97f5d416320ce04da99bc5d00e0bec1cf8ea5}
+  char6_f1:  {held_out_fold: 1,    lines: 3278, sha256: adc0b32e862e563c3a2e15e7b3851110952c2190844320bd7a8fb8b0e044a3e2}
+  char6_f2:  {held_out_fold: 2,    lines: 3278, sha256: 4f9d5c230e48a7ff837debeb028f256c2f9fb8202a269adee9ddb350ecc178ec}
+  char6_f3:  {held_out_fold: 3,    lines: 3279, sha256: 2e7b04ab721e0821e5a6dcb074111ddc6fde9fd559aa2370534f7504b1a7cc82}
+  char6_f4:  {held_out_fold: 4,    lines: 3279, sha256: fa1734af2ced36e8d4dd477cfa85f4d8ba661cd0ed43d977c9d1eb09b62ffe6c}
+  char6_all: {held_out_fold: null, lines: 4098, sha256: d95aa23e84011d8b4f8d95b062bd2f3139346524ca32a1ac6ecfd62805387e3f}

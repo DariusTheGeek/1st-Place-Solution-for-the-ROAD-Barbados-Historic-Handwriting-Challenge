@@ -1,0 +1,22 @@
+# Which release runs, which readers vote, and which environment serves each step.
+release: bundle-001
+
+folds: [0, 1, 2, 3, 4]
+
+# Model (role) -> environment and step script. All 8 models must run on all 5 folds;
+# a missing role or fold fails the ensemble step.
+readers:
+  qwen3vl_strip:  {stack: qwen3vl, step: 10_qwen3vl_strip}
+  qwen3vl_nine:   {stack: qwen3vl, step: 11_qwen3vl_nine}
+  qwen35_strip:   {stack: qwen35,  step: 12_qwen35_strip}
+  qwen35_nine:    {stack: qwen35,  step: 13_qwen35_nine}
+  lighton_strip:  {stack: lighton, step: 14_lighton_strip}
+  lighton_nine:   {stack: lighton, step: 15_lighton_nine}
+  convnext_large: {stack: seg,     step: 16_convnext}
+  kraken_medium:  {stack: kraken,  step: 17_kraken}
+
+steps:
+  cuts:     {stack: seg,  step: 02_cuts}
+  views:    {stack: core, step: 03_views}
+  ensemble: {stack: core, step: 20_ensemble}
+  check:    {stack: core, step: 21_check}

@@ -1,0 +1,42 @@
+# Training of the Kraken medium reader, one fold at a time: scripts/train/kraken_medium.sh, code
+# models/kraken/train.py. Architecture and image geometry come from the inference recipe named below; this
+# file holds only the training settings (kept apart so that the inference recipe, and the outputs made with
+# it, are unchanged). Fold K trains on the labelled rows of the other four folds plus word crops cut from
+# those rows and is checked on fold K's held-out rows.
+role: kraken_medium
+inference_recipe: configs/recipes/kraken_medium.yaml
+
+base:                                    # the only weights loaded: the public PP-OCRv6 medium model
+  dir: kraken--medium@zenodo-21788410    # weights/upstream/<dir>/<file>
+  file: medium.safetensors
+  bytes: 63779644
+  sha256: 15313b51ace64cbfa81f8f6ef25ad64f04e5a6fb7f7823e67b107527bc081ac9
+  record: https://doi.org/10.5281/zenodo.21788410
+codec: union                             # base codec plus every training character it lacks
+new_output_rows: {init: truncated_normal, std: 0.02, bias: 0.0}   # drawn under seeds.init
+trainable: all                           # backbone, neck and head
+freeze_batch_norm_statistics: true       # batch-norm layers stay in eval mode; their weights train
+crops:
+  bank: preprocessing/crops.py           # outputs/runs/<release>/crops/f<K>.jsonl (scripts/train/crops.sh)
+  drop_duplicates: true                  # rows marked duplicate_of are not used
+  per_epoch: whole_bank                  # ceil(100 * crops / training rows) / 100 * training rows slots
+epochs: 12
+batch: 8                                 # rows per update; originals and crops form separate updates
+micro_batch: 2                           # rows per forward/backward pass, gradients accumulated
+optimizer: adamw                         # PyTorch AdamW defaults: betas 0.9 / 0.999, eps 1e-8
+learning_rate: 1.0e-4                    # every component
+weight_decay: 0.01                       # tensors with two or more dimensions only
+warmup_fraction: 0.05                    # linear warm-up over the first 5% of updates
+minimum_lr_ratio: 0.05                   # then cosine decay to 5% of the peak
+clip_norm: 1.0
+precision: bf16                          # autocast on CUDA; float32 weights and optimizer state
+ctc: {device: cpu, blank: 0, zero_infinity: false}   # per-row loss / label length, mean over rows
+augmentation:                            # training rows only; keyed by (seeds.data, epoch, row)
+  contrast_brightness: {probability: 0.5, contrast: [0.85, 1.15], brightness: [0.9, 1.1]}
+  rotation: {probability: 0.25, degrees: [-1.0, 1.0]}   # bicubic, canvas expanded, white fill
+seeds:
+  runtime: 20260811                      # python, numpy and torch generators at start
+  init: 42                               # new output rows
+  data: 2026                             # data order, crop draws and augmentation
+checkpoint_every: 25                     # updates; the newest two checkpoints are kept
+evaluate_every_epochs: 2                 # greedy decode of the held-out rows, scored by common/metrics.py

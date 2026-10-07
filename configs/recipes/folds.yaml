@@ -1,0 +1,27 @@
+# Explicit fold preparation; training uses artifacts/folds/membership.csv unchanged.
+n_splits: 5
+candidate_seeds: [824, 1601, 2718, 31415, 65537, 104729, 130363, 196613]
+workers: 8
+text_normalization:
+  unicode_form: NFKC
+  casefold: true
+  collapse_whitespace: true
+image_analysis:
+  max_long_side: 2048
+  perceptual_hash_size: 8
+  perceptual_hamming_threshold: 4
+stratification:
+  target_character_quantile_bins: 8
+  minimum_rows_per_composite_stratum: 15
+balance:
+  numeric_features: [target_char_count, target_word_count, target_digit_count,
+    target_punctuation_count, width_px, height_px, aspect_ratio, gray_std,
+    ink_fraction, edge_density, laplacian_variance, skew_angle_degrees, border_gray_std]
+  categorical_features: [target_has_digit, target_has_punctuation, target_starts_upper]
+  weights:
+    maximum_absolute_smd: 1.0
+    mean_absolute_smd: 0.5
+    row_count_relative_deviation: 0.75
+    maximum_prevalence_difference: 0.5
+    stratum_total_variation: 0.5
+  mean_fold_weight: 0.25

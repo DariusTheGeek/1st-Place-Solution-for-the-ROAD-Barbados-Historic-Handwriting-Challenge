@@ -1,0 +1,22 @@
+# Competition data. The three CSVs are tracked in data/ (hashes in data/SHA256SUMS); images are
+# downloaded by scripts/00_get_data.sh from the organizer URL and verified.
+train_csv: data/Train.csv          # columns ID, Target; 4,098 rows
+directory: data
+checksums: data/SHA256SUMS
+test_csv: data/Test.csv            # column ID; 1,374 rows; the submission keeps this order
+sample_submission: data/SampleSubmission.csv
+id_column: ID
+target_column: Target
+rows: {train: 4098, test: 1374}
+images:
+  directory: data/images
+  archive: data/images.zip
+  manifest: artifacts/images.sha256
+  url: https://storage.googleapis.com/road-handwriting/images.zip
+  bytes: 442081009
+  sha256: d67180008abf670921b859b502b515cbc3124273179fea15f053e8bd7f74d330
+  files: 5472                       # one JPG per Train and Test ID: data/images/<ID>.jpg
+folds:
+  file: artifacts/folds/membership.csv   # columns ID, fold; Train.csv order
+  sha256: eb0e3b44ef655a2154c757f401372ed1091d70ee3a797f4872f3eddeacf011e3
+  sizes: [820, 820, 820, 819, 819]

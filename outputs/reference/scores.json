@@ -1,0 +1,61 @@
+{
+  "reference": "reference-001",
+  "population": "held-out rows of all five folds (4,098)",
+  "metric": "similarity = 1 - 0.5*(C/55) - 0.5*(W/12); C and W are mean character and word edit counts weighted by the square root of the reference length in characters and words",
+  "pooled": {
+    "rows": 4098,
+    "exact_rows": 1444,
+    "similarity": 0.9305774328139769,
+    "weighted_mean_character_edits": 1.8706164690235982,
+    "weighted_mean_word_edits": 1.2580071101321346,
+    "corpus_cer": 0.02977086076108081,
+    "corpus_wer": 0.11056287736155294
+  },
+  "per_fold": {
+    "0": {
+      "rows": 820,
+      "exact_rows": 271,
+      "similarity": 0.9252076567033697,
+      "weighted_mean_character_edits": 2.06507344949235,
+      "weighted_mean_word_edits": 1.3444547592298877,
+      "corpus_cer": 0.03291173936878377,
+      "corpus_wer": 0.11846387502712086
+    },
+    "1": {
+      "rows": 820,
+      "exact_rows": 294,
+      "similarity": 0.9354320072237368,
+      "weighted_mean_character_edits": 1.6716758721717304,
+      "weighted_mean_word_edits": 1.184902545429213,
+      "corpus_cer": 0.027037625237731115,
+      "corpus_wer": 0.10532006920415225
+    },
+    "2": {
+      "rows": 820,
+      "exact_rows": 276,
+      "similarity": 0.9302685340176304,
+      "weighted_mean_character_edits": 1.820192689761882,
+      "weighted_mean_word_edits": 1.2764222330833677,
+      "corpus_cer": 0.028923837163699114,
+      "corpus_wer": 0.11108719052744886
+    },
+    "3": {
+      "rows": 819,
+      "exact_rows": 312,
+      "similarity": 0.9340866485031372,
+      "weighted_mean_character_edits": 1.7279971114131698,
+      "weighted_mean_word_edits": 1.2049028843436516,
+      "corpus_cer": 0.02778104306257592,
+      "corpus_wer": 0.10614585587535165
+    },
+    "4": {
+      "rows": 819,
+      "exact_rows": 291,
+      "similarity": 0.9278896071068039,
+      "weighted_mean_character_edits": 2.0679682629675433,
+      "weighted_mean_word_edits": 1.2794563538801504,
+      "corpus_cer": 0.03219241081038768,
+      "corpus_wer": 0.11182282054065791
+    }
+  }
+}

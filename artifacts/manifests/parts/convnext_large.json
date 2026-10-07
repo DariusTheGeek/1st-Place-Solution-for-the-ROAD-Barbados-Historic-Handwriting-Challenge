@@ -1,0 +1,140 @@
+{
+  "schema": 1,
+  "role": "convnext_large",
+  "release": "bundle-001",
+  "format": "full",
+  "base": {
+    "kind": "architecture only",
+    "library": "timm",
+    "architecture": "convnext_large.fb_in22k_ft_in1k",
+    "downloads": false
+  },
+  "loader": {
+    "module": "models.convnext.model",
+    "function": "load_reader",
+    "settings": {
+      "dtype": "float32",
+      "autocast": false,
+      "strict": true,
+      "decode": "greedy CTC, blank 0",
+      "batching": "whole part, width-sorted, width budget 60000, at most 32 rows"
+    }
+  },
+  "folds": [
+    {
+      "fold": 0,
+      "files": [
+        {
+          "path": "convnext_large/f0/model_ema.safetensors",
+          "bytes": 835489596,
+          "sha256": "5e5afcd56579af1798b872af1e32ff750c212f31852a055e41bd32120474e6bb",
+          "format": "safetensors",
+          "tensors": 368,
+          "tensors_sha256": "5f245eb699c77b543656354a78fe810f7a4000dd2fb5bebe2860958a330882f8"
+        },
+        {
+          "path": "convnext_large/f0/config.json",
+          "bytes": 1759,
+          "sha256": "b5d6b98dfa85533750337511fb871e2b163082b1d306813f964d6a87eff473ee",
+          "format": "json"
+        }
+      ]
+    },
+    {
+      "fold": 1,
+      "files": [
+        {
+          "path": "convnext_large/f1/model_ema.safetensors",
+          "bytes": 835489596,
+          "sha256": "b1f427f76808252fe6021f868dab912f60f1fee1dd0cab6c38c18ca86e81c624",
+          "format": "safetensors",
+          "tensors": 368,
+          "tensors_sha256": "25cd366c4b2dea210fdb9b8a7ba39295b7a8cf3015291acfaea74c04a58b81c4"
+        },
+        {
+          "path": "convnext_large/f1/config.json",
+          "bytes": 1759,
+          "sha256": "2b70362abc393a02ee07d2482190e14568fc662b619228aa97516a941a9743bb",
+          "format": "json"
+        }
+      ]
+    },
+    {
+      "fold": 2,
+      "files": [
+        {
+          "path": "convnext_large/f2/model_ema.safetensors",
+          "bytes": 835489596,
+          "sha256": "e130ca50d27d436b90dba428622f0c2cd08b56c3f103a4f6c10b85d833140d76",
+          "format": "safetensors",
+          "tensors": 368,
+          "tensors_sha256": "85b2c73b140d6096901af8c59febfa00909a53c11ec8c68d6ddb25b7434a1a91"
+        },
+        {
+          "path": "convnext_large/f2/config.json",
+          "bytes": 1759,
+          "sha256": "9e8afc55ca05d56b8a4d047335bc46b2b47ea89677b11f4a6a8265ca9a17dcd2",
+          "format": "json"
+        }
+      ]
+    },
+    {
+      "fold": 3,
+      "files": [
+        {
+          "path": "convnext_large/f3/model_ema.safetensors",
+          "bytes": 835489596,
+          "sha256": "ea7fb052ac428958ff20062670f45ab061cb1f5cbbd15c06f07a245e5468057b",
+          "format": "safetensors",
+          "tensors": 368,
+          "tensors_sha256": "1385b553958932f447a3c8909503f3fdaf912ddac59060c2584657883d1289e7"
+        },
+        {
+          "path": "convnext_large/f3/config.json",
+          "bytes": 1759,
+          "sha256": "43535d5e9225994f3d363fea654a7bad90189a20f738254809d50c5b27f5a40e",
+          "format": "json"
+        }
+      ]
+    },
+    {
+      "fold": 4,
+      "files": [
+        {
+          "path": "convnext_large/f4/model_ema.safetensors",
+          "bytes": 835489596,
+          "sha256": "a2530279dd2abdfbd1b53ea3fe93645f290f5c92fffab366c2674200c3dcb12c",
+          "format": "safetensors",
+          "tensors": 368,
+          "tensors_sha256": "72ceb91a5fdc2c04c983a760abe76b6e1ca18d188d124d3fd5e3fb6288c0b41e"
+        },
+        {
+          "path": "convnext_large/f4/config.json",
+          "bytes": 1759,
+          "sha256": "e7f275d76ae76b71ddea1d61640543f5da4a74dfce1389072e61b7f17fed4a58",
+          "format": "json"
+        }
+      ]
+    }
+  ],
+  "upstream": [
+    {
+      "name": "timm--convnext_large.fb_in22k_ft_in1k@dc2e53fa",
+      "repo": "timm/convnext_large.fb_in22k_ft_in1k",
+      "revision": "dc2e53fad264aa1fb4e5940e0d1c9b79ac6e0854",
+      "licence": "apache-2.0",
+      "used_by": "training",
+      "note": "public starting weights for training; inference never downloads or reads them",
+      "files": [
+        {
+          "path": "model.safetensors",
+          "bytes": 791103952,
+          "sha256": "e70c6c68fbd2bc7a4151f6004553116f0787dd9c08162fcfced6064f9fe77cee",
+          "tensors": 344,
+          "tensors_sha256": "44304c70a60e9be1eca3e987e125f7adee4a096fb9eb45c88ac712071c14a957",
+          "format": "safetensors"
+        }
+      ]
+    }
+  ]
+}

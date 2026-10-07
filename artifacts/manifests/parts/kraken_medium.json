@@ -1,0 +1,203 @@
+{
+  "role": "kraken_medium",
+  "release": "bundle-001",
+  "format": "full",
+  "description": "Kraken PP-OCRv6 medium CTC line reader; one complete checkpoint per fold",
+  "stack": "kraken",
+  "base": null,
+  "loader": {
+    "module": "models/kraken/model.py",
+    "entry": "Reader(model.safetensors, recipe)",
+    "native": "kraken.models.loaders.load_safetensors (kraken 7.1.1)",
+    "recipe": "configs/recipes/kraken_medium.yaml",
+    "settings": {
+      "model": {
+        "architecture": "PPOCRv6Model",
+        "variant": "medium",
+        "classes": 1624
+      },
+      "preprocess": {
+        "color": "RGB",
+        "height": 160,
+        "horizontal_pad": 16,
+        "width_multiple": 8,
+        "max_width": 32768,
+        "batch": 1
+      },
+      "inference": {
+        "precision": "bf16",
+        "batch_norm": "running statistics as saved (eval mode)",
+        "deterministic": true
+      },
+      "decode": {
+        "method": "ctc prefix beam search with character language-model fusion (models/kenlm/fusion.py)",
+        "beam": 64,
+        "frame_topk": 6,
+        "prune": -11.0,
+        "lm_alpha": 0.8,
+        "length_bonus": 2.0,
+        "nbest": 25,
+        "space_token": "▁",
+        "language_models": {
+          "test": "char6_all",
+          "oof": "char6_f{fold}"
+        }
+      }
+    }
+  },
+  "folds": {
+    "f0": {
+      "path": "weights/releases/bundle-001/kraken_medium/f0",
+      "files": [
+        {
+          "name": "model.safetensors",
+          "bytes": 63763120,
+          "sha256": "2681695069ff5098eb4e012365362a50d9c2caf0c46810b0b61c44dc3b1c3d57",
+          "format": "safetensors"
+        },
+        {
+          "name": "codec.json",
+          "bytes": 25710,
+          "sha256": "b3fef9ab15fcc30fa8725ba652841187e27ec5b3d7f0e33632101c6f076c769e",
+          "format": "json"
+        },
+        {
+          "name": "config.json",
+          "bytes": 890,
+          "sha256": "6e56e914d66cd16b21d9f5f2f855cd313ce823a26a9f87ac32adf54a8b70a6fe",
+          "format": "json"
+        }
+      ],
+      "tensors": 418,
+      "tensor_digest": "a666212706b0ccaddfae48449b751132fa5344d47d5065748d1b57ede25ad45b"
+    },
+    "f1": {
+      "path": "weights/releases/bundle-001/kraken_medium/f1",
+      "files": [
+        {
+          "name": "model.safetensors",
+          "bytes": 63763120,
+          "sha256": "de252cfe30b8d887e88cf7d6116f756b5f0320e1840c6057c65d0b677060991f",
+          "format": "safetensors"
+        },
+        {
+          "name": "codec.json",
+          "bytes": 25710,
+          "sha256": "b3fef9ab15fcc30fa8725ba652841187e27ec5b3d7f0e33632101c6f076c769e",
+          "format": "json"
+        },
+        {
+          "name": "config.json",
+          "bytes": 890,
+          "sha256": "ed945910f8b9cd4bd68d37e31070bac7e836abcdc6b71107e541a04c987d24b4",
+          "format": "json"
+        }
+      ],
+      "tensors": 418,
+      "tensor_digest": "ad995376f95a2a107a081f192e3eeae0e09a0f2f4e7c882c4ba59a4dfdaa1a47"
+    },
+    "f2": {
+      "path": "weights/releases/bundle-001/kraken_medium/f2",
+      "files": [
+        {
+          "name": "model.safetensors",
+          "bytes": 63763120,
+          "sha256": "a23f2b57991894367d664f124b3d4663514cacbf7f6af327709c645da49f4a35",
+          "format": "safetensors"
+        },
+        {
+          "name": "codec.json",
+          "bytes": 25710,
+          "sha256": "b3fef9ab15fcc30fa8725ba652841187e27ec5b3d7f0e33632101c6f076c769e",
+          "format": "json"
+        },
+        {
+          "name": "config.json",
+          "bytes": 890,
+          "sha256": "756e286a080a0626b50d181e28fc0eda5274fffb967e48be94455aae87c6e9f2",
+          "format": "json"
+        }
+      ],
+      "tensors": 418,
+      "tensor_digest": "a355a15cb7907a5bd122e02ff7c6ed48eab59a3607de795ced6615a3da8a7c29"
+    },
+    "f3": {
+      "path": "weights/releases/bundle-001/kraken_medium/f3",
+      "files": [
+        {
+          "name": "model.safetensors",
+          "bytes": 63763120,
+          "sha256": "9357c1a230d24707cc0cdffdeebb0a006158fdfebb466406ecfe2480f63e91ad",
+          "format": "safetensors"
+        },
+        {
+          "name": "codec.json",
+          "bytes": 25710,
+          "sha256": "b3fef9ab15fcc30fa8725ba652841187e27ec5b3d7f0e33632101c6f076c769e",
+          "format": "json"
+        },
+        {
+          "name": "config.json",
+          "bytes": 890,
+          "sha256": "de799c56306d5baf49e432e2c5c9578b8b608acaaf1ba3db6b7d0cb433214009",
+          "format": "json"
+        }
+      ],
+      "tensors": 418,
+      "tensor_digest": "12eeb0dbf63de897288e69a50eb6fb0269fdebb325f78d1ef4a3053a6c7a6645"
+    },
+    "f4": {
+      "path": "weights/releases/bundle-001/kraken_medium/f4",
+      "files": [
+        {
+          "name": "model.safetensors",
+          "bytes": 63763120,
+          "sha256": "6a6397d0ae164cd0fe0e300f49d49c38c62037f4d7d55cb285fec48003ac502b",
+          "format": "safetensors"
+        },
+        {
+          "name": "codec.json",
+          "bytes": 25710,
+          "sha256": "b3fef9ab15fcc30fa8725ba652841187e27ec5b3d7f0e33632101c6f076c769e",
+          "format": "json"
+        },
+        {
+          "name": "config.json",
+          "bytes": 890,
+          "sha256": "15786dddc88690dc7ed3a5713679943d54f4b8849ef590d05407b9906c5a1c06",
+          "format": "json"
+        }
+      ],
+      "tensors": 418,
+      "tensor_digest": "61bce42be26c04c03f43c1be750850b6edb3bda91289109179aea173b4b79c9d"
+    }
+  },
+  "upstream": [
+    {
+      "id": "kraken--medium@zenodo-21788410",
+      "path": "weights/upstream/kraken--medium@zenodo-21788410",
+      "used_by": "training",
+      "source": {
+        "doi": "10.5281/zenodo.21788410",
+        "url": "https://zenodo.org/records/21788410",
+        "file": "medium.safetensors",
+        "md5": "e3411a453ce3b9e9efae3f8631d85762"
+      },
+      "licence": "Apache-2.0",
+      "files": [
+        {
+          "name": "medium.safetensors",
+          "bytes": 63779644,
+          "sha256": "15313b51ace64cbfa81f8f6ef25ad64f04e5a6fb7f7823e67b107527bc081ac9",
+          "format": "safetensors"
+        },
+        {
+          "name": "NOTICE.md",
+          "bytes": 1168,
+          "sha256": "07e73665cff808046e05d9491ac0bcf240c70ebbe9e847b6f6ee4655ed71a9b1",
+          "format": "markdown"
+        }
+      ]
+    }
+  ]
+}

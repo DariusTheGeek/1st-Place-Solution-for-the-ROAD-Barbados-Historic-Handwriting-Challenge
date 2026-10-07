@@ -1,0 +1,56 @@
+# Training of the Qwen3-VL 8B strip reader: scripts/train/qwen3vl_strip.sh, code models/qwen3vl/train.py.
+# Base, rendering, prompt, processor and decoding come from the inference recipe named below; this file holds
+# only the training settings (kept apart so that the inference recipe, and the outputs made with it, are unchanged).
+role: qwen3vl_strip
+inference_recipe: configs/recipes/qwen3vl_strip.yaml
+
+start: base                       # the pinned public base of the inference recipe with freshly initialised adapters;
+                                  # nothing is taken from another fold, view or run
+rows: other_folds                 # fold k trains on the labelled rows of the other four folds (Train.csv order)
+crops: bank                       # plus the word n-gram crops of those rows: crops/f<k>.jsonl (preprocessing/crops.py)
+windows: none                     # the strip view needs no word boundaries
+targets: exact                    # the Train.csv text; a crop's label is its exact substring of that text
+loss: response_only               # loss on the transcription tokens only (prompt and images masked)
+
+adapter:
+  rank: 32
+  alpha: 32
+  dropout: 0
+  init_seed: 42                   # initial LoRA values (A random, B zero)
+  scope: vision_and_language_attention_and_mlp
+  full_modules:                   # trained in full (bfloat16)
+    - model.visual.merger
+    - model.visual.deepstack_merger_list.0
+    - model.visual.deepstack_merger_list.1
+    - model.visual.deepstack_merger_list.2
+
+optimizer:
+  name: adamw_8bit                # bitsandbytes AdamW8bit
+  betas: [0.9, 0.999]
+  eps: 1.0e-8
+  lora_learning_rate: 2.0e-4
+  full_module_learning_rate: 1.0e-5
+  weight_decay: 0.01              # LoRA matrices and full-module matrices; none on full-module biases and norms
+
+schedule:
+  micro_batch: 4                  # examples per forward pass
+  accumulation: 2                 # 8 examples per optimizer update
+  epochs: 2
+  shape: warmup_cosine            # linear warm-up from 0, then cosine decay to 0 at the horizon
+  warmup_ratio: 0.0451559934318555    # warm-up updates = ceil(horizon x ratio)
+
+clip_grad_norm: 1.0
+precision: bf16                   # bfloat16 mixed precision; LoRA tensors float32, full modules bfloat16
+gradient_checkpointing: unsloth
+context: 2048                     # tokens per example; longer examples are refused, never truncated
+seed: 20260811                    # training seed (full determinism)
+data_seed: 2026                   # epoch e order: torch.randperm(examples) with a generator seeded data_seed + e
+
+augmentation:                     # from the second epoch on; keyed by seed, example and epoch (sha256)
+  from_epoch: 1
+  lines: {probability: 0.5, contrast: [0.85, 1.15], brightness: [0.9, 1.1], rotate_degrees: [-1.5, 1.5]}
+  crops: {probability: 0.5, contrast: [0.85, 1.15], brightness: [0.9, 1.1]}
+
+checkpoint_every: 25              # updates; the newest two checkpoints and every epoch end are kept
+keep_checkpoints: 2
+evaluate: heldout                 # beam-4 decode of fold k's held-out rows from the exported package (predict.py)

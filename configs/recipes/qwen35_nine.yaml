@@ -1,0 +1,102 @@
+# Qwen3.5-9B nine-view reader (step 13): the pinned public base plus one adapter package per fold.
+# Every value is checked by models/qwen35/predict.py; the code implements exactly this policy.
+role: qwen35_nine
+family: qwen35
+view: nine
+prompt: nine                        # models/qwen35/prompts.py NINE_PROMPT, base chat template, thinking off
+
+base:
+  repo: Qwen/Qwen3.5-9B
+  revision: c202236235762e1c871ad0ccb60c8ee5ba337b9a
+  name: Qwen--Qwen3.5-9B@c2022362   # folder under weights/upstream/
+  dtype: bfloat16
+
+package:                            # weights/releases/<release>/qwen35_nine/f<k>/
+  format: adapter                   # adaptation.safetensors + adaptation.json; never merged or converted
+  dtype: float32                    # LoRA and visual-merger tensors stay float32
+  lora_rank: 32
+  lora_alpha: 32
+
+render:
+  height: 160                       # images 1, 8 and 9: the full line; aspect kept, width capped at width_cap
+  width_cap: 5120
+  detail_height: 448                # images 2-7: six full-height windows over the word cuts
+  detail_width_cap: 1792
+  windows:
+    count: 6
+    policy: balanced6               # shared geometry (preprocessing/views.py): windows on the word cuts
+    overlap: 0.35                   # target overlap with the neighbour, as a share of the smaller window
+  filters: [illumination_flat, ink_residual]   # images 8 and 9
+  grid: 32                          # canvas sides padded up to multiples of 32 pixels
+  resample: lanczos
+  pad: centred_border_median        # image centred; canvas colour = median of the source border pixels
+
+decode:
+  num_beams: 4
+  max_new_tokens: 256
+  length_penalty: 1.0
+  early_stopping: false
+  sampling: false
+  physical_batch: 1
+  precision: bf16_autocast_fp32_adapter
+  attention: sdpa
+  context_limit: 16384
+  guard:                            # capped rows: cut a trailing cycle back to one copy
+    min_repeats: 3
+    max_period: 60
+  fallback:                         # capped rows the guard leaves unchanged: greedy decode, fresh process
+    num_beams: 1
+    fresh_process: true
+
+determinism:
+  seed: 20260811
+  cublas_workspace_config: ':4096:8'
+  deterministic_algorithms: true
+  tf32: false
+  cpu_threads: 1
+
+# Training (models/qwen35/train.py, scripts/train/<role>.sh). This section is not part of the inference recipe
+# hash: decoding is unchanged by it.
+train:
+  start: base                       # the pinned base above with freshly initialised adapters, for every fold anew
+  rows: other_folds                 # fold k trains on the labelled rows of the other four folds (Train.csv order)
+  targets: exact                    # Train.csv text as written, tokenized without Unicode normalisation, + end token
+  loss: response_only               # mean cross-entropy over target tokens; prompt and image tokens carry no loss
+  trainable:
+    lora_rank: 32                   # LoRA on vision attn.qkv/attn.proj/mlp.linear_fc1-2 and on the language layers'
+    lora_alpha: 32                  # attention, linear-attention and MLP projections (the package target modules)
+    lora_dropout: 0.0
+    init_seed: 42                   # LoRA starting values: A drawn by PEFT under this seed, B zero
+    full_modules: [model.visual.merger]
+    dtype: float32                  # trainable tensors and optimizer moments; the base stays bfloat16 and frozen
+  optimizer:
+    name: adamw
+    learning_rate: 2.0e-4           # LoRA layers (vision and language)
+    merger_learning_rate: 1.0e-5    # the visual merger
+    betas: [0.9, 0.95]
+    eps: 1.0e-8
+    weight_decay: 0.01
+  schedule:
+    epochs: 2                       # 2 x ceil(rows / 8) = 820 updates for every fold
+    effective_batch: 8              # rows per update; the last update of an epoch takes the remaining rows
+    micro_batch: 1                  # one row per forward pass; the loss is weighted by target tokens
+    warmup_fraction: 0.045          # ceil(0.045 x 820) = 37 updates
+    shape: warmup_cosine            # rises linearly from 0 over the warmup, then cosine down to 0
+  clip_grad_norm: 1.0
+  precision: bf16_autocast_fp32_adapter   # attention as in decode (sdpa)
+  gradient_checkpointing: true
+  data_seed: 20260811               # epoch e row order: torch.randperm(rows) with a generator seeded data_seed + e
+  seed: 20260811                    # runtime seed; also keys the augmentation (seed | row | image | epoch)
+  augmentation:                     # per image from epoch from_epoch on; each change with this probability
+    from_epoch: 1
+    probability: 0.5
+    contrast: [0.85, 1.15]
+    brightness: [0.9, 1.1]
+    rotate_degrees: [-1.5, 1.5]     # bicubic, size kept, corners filled with the image's border median colour
+  context_limit: 16384              # longer examples fail; truncation is never allowed
+  checkpoint_every: 50              # updates; also after checkpoint_seconds and at every stop
+  checkpoint_seconds: 900
+  keep_checkpoints: 2
+  evaluate: heldout                 # after the last update: beam-4 decode of fold k's held-out rows (this recipe)
+  windows: aligner                  # training rows: six windows from the aligner's word boundaries (align/oof.jsonl,
+                                    # scripts/train/align.sh), built by preprocessing/views.py as at inference

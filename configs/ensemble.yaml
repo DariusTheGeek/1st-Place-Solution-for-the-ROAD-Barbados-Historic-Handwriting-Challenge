@@ -1,0 +1,36 @@
+# Weighted vote of the 8 models (5 folds each). A fixed recipe: no step of this repository searches weights or policies.
+#
+# Each role's mass is split equally over the readers that vote on a row: on a test row all
+# five folds vote; on a held-out training row only the reader of that row's own fold votes.
+# Weight of one reader = mass / denominator / number of voting folds.
+denominator: 47
+roles:
+  qwen3vl_nine:   {mass: 5,  group: qwen,     cleanup: none}
+  qwen3vl_strip:  {mass: 5,  group: qwen,     cleanup: none}
+  convnext_large: {mass: 3,  group: convnext, cleanup: none}
+  lighton_strip:  {mass: 6,  group: lighton,  cleanup: collapse_whitespace}
+  lighton_nine:   {mass: 6,  group: lighton,  cleanup: collapse_whitespace}
+  # The n-best reader's mass is shared by its alternatives: softmax(score / temperature) over the top ones.
+  kraken_medium:  {mass: 12, group: kraken,   cleanup: none, nbest: {top: 25, temperature: 2.0}}
+  qwen35_strip:   {mass: 5,  group: qwen,     cleanup: collapse_whitespace_if_line_break}
+  qwen35_nine:    {mass: 5,  group: qwen,     cleanup: collapse_whitespace_if_line_break}
+
+# Vote order breaks exact ties: for each voting fold the `per_fold` roles in order, then
+# every voting fold of each `after_folds` role.
+order:
+  per_fold: [qwen3vl_nine, qwen3vl_strip, convnext_large, lighton_strip, lighton_nine, kraken_medium]
+  after_folds: [qwen35_strip, qwen35_nine]
+
+combine: multi_anchor_char
+
+rewrite:
+  penalty: 0.0025        # expected-loss cost per word edit away from the consensus
+  min_groups: 2          # reader groups that must support an edit
+  risk: sqrt             # length-weighted expected loss
+  steps: 4
+  max_word_edits: 3
+  min_support: 0.08      # vote mass that must support an edit
+  group_floor: 0.01      # mass a group needs to count as supporting
+
+check:                   # step 21 reports a run's held-out similarity next to this value; it never fails on it
+  reference_similarity: 0.9305774328139769   # pooled held-out similarity of reference-001

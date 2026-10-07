@@ -1,0 +1,246 @@
+{
+  "role": "qwen3vl_strip",
+  "release": "bundle-001",
+  "format": "adapter",
+  "base": {
+    "repo": "unsloth/Qwen3-VL-8B-Instruct-unsloth-bnb-4bit",
+    "revision": "b5b904c3fcdc7541adf2a2bb219b0ed95288c794",
+    "dir": "unsloth--Qwen3-VL-8B-Instruct-unsloth-bnb-4bit@b5b904c3",
+    "licence": "apache-2.0",
+    "files": [
+      {
+        "name": "config.json",
+        "bytes": 4425,
+        "sha256": "3cc77dca63168347d65c49a0968aab9f5ed4240a805039a437798bd5f3ca2f78"
+      },
+      {
+        "name": "generation_config.json",
+        "bytes": 213,
+        "sha256": "ba1684d3499871e15e603d52f8f657fbcc9d0847f72922449c437475a378a471"
+      },
+      {
+        "name": "model-00001-of-00002.safetensors",
+        "bytes": 4984017723,
+        "sha256": "0ef667bbaa70868d542ad0e59b06e97080d4a4cdec90077b9ef93b91495aa922"
+      },
+      {
+        "name": "model-00002-of-00002.safetensors",
+        "bytes": 2715459991,
+        "sha256": "b52c4abb541b7ab5579948e104a2d387b1da4533b4df8cfba5d5d94975ee3697"
+      },
+      {
+        "name": "model.safetensors.index.json",
+        "bytes": 204749,
+        "sha256": "268ab18a8e0631832c8972ec498a94233d13cc2b500068a165722d24b9902a1a"
+      },
+      {
+        "name": "preprocessor_config.json",
+        "bytes": 782,
+        "sha256": "93585062a80db5e8ca038efc7726a3e6411d9db948472d81d63c6303993be8c5"
+      },
+      {
+        "name": "video_preprocessor_config.json",
+        "bytes": 817,
+        "sha256": "59c5c9eb52182eb14c06ffb10ca9effd29adce5f238a95de23ca14a38dbd2cb1"
+      },
+      {
+        "name": "tokenizer.json",
+        "bytes": 11422654,
+        "sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+      },
+      {
+        "name": "tokenizer_config.json",
+        "bytes": 10966,
+        "sha256": "e280a0618720a7bfb6b6a344d8b74038beeb567c50549b503807d5ab55320d65"
+      },
+      {
+        "name": "chat_template.jinja",
+        "bytes": 5292,
+        "sha256": "3636d0f0bd6bef02654cdffdc447b79cb2cef8ab02cc75267345946291a489e4"
+      },
+      {
+        "name": "special_tokens_map.json",
+        "bytes": 614,
+        "sha256": "b5acd1507cb3a3539e63369cb4a2b675a599cf13afe62282d371518288967797"
+      },
+      {
+        "name": "added_tokens.json",
+        "bytes": 707,
+        "sha256": "c0284b582e14987fbd3d5a2cb2bd139084371ed9acbae488829a1c900833c680"
+      },
+      {
+        "name": "vocab.json",
+        "bytes": 2776833,
+        "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      },
+      {
+        "name": "merges.txt",
+        "bytes": 1671853,
+        "sha256": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5"
+      }
+    ]
+  },
+  "folds": {
+    "0": {
+      "dir": "weights/releases/bundle-001/qwen3vl_strip/f0",
+      "files": [
+        {
+          "name": "adapter_model.safetensors",
+          "bytes": 731878144,
+          "sha256": "94d807e69667c830a6b2eea45850d7ac6faf24ec324effa787eef6b507c8e8b0"
+        },
+        {
+          "name": "adapter_config.json",
+          "bytes": 1838,
+          "sha256": "069aae4c4abd2f5a1d391cd883287ca25ec0514993f7dd3268b3dffb5bd92005"
+        },
+        {
+          "name": "README.md",
+          "bytes": 2400,
+          "sha256": "1d58fb63b86c78e6317ee60ab41c6ae3d63df532a55f60c44179f329d2dc61dd"
+        }
+      ],
+      "tensors": 744,
+      "lora_tensors": 720,
+      "full_module_tensors": 24,
+      "dtypes": [
+        "BF16",
+        "F32"
+      ],
+      "tensors_sha256": "1b4d7d2e52bd0e444295699f76c5196587ca458243b9790b3cecf2b7c7675db8"
+    },
+    "1": {
+      "dir": "weights/releases/bundle-001/qwen3vl_strip/f1",
+      "files": [
+        {
+          "name": "adapter_model.safetensors",
+          "bytes": 731878144,
+          "sha256": "57479f0ffce9dbbf88b7024f6996a899ee216aae0cac8fd635aadc3b0bf95650"
+        },
+        {
+          "name": "adapter_config.json",
+          "bytes": 1838,
+          "sha256": "069aae4c4abd2f5a1d391cd883287ca25ec0514993f7dd3268b3dffb5bd92005"
+        },
+        {
+          "name": "README.md",
+          "bytes": 2400,
+          "sha256": "200b74d9d60428b19c93aafcf4f9a30da6939ef2c6a8a7f0347afde64c5baf73"
+        }
+      ],
+      "tensors": 744,
+      "lora_tensors": 720,
+      "full_module_tensors": 24,
+      "dtypes": [
+        "BF16",
+        "F32"
+      ],
+      "tensors_sha256": "4057025ab7745f4a234c46c250f246265a0a979d25b05c6cea7b287fdf8ee7a7"
+    },
+    "2": {
+      "dir": "weights/releases/bundle-001/qwen3vl_strip/f2",
+      "files": [
+        {
+          "name": "adapter_model.safetensors",
+          "bytes": 731878144,
+          "sha256": "b4c17217cce4339f47b5db11e6014214583331afc04c3118a009ef545b9b2b2c"
+        },
+        {
+          "name": "adapter_config.json",
+          "bytes": 1838,
+          "sha256": "069aae4c4abd2f5a1d391cd883287ca25ec0514993f7dd3268b3dffb5bd92005"
+        },
+        {
+          "name": "README.md",
+          "bytes": 2400,
+          "sha256": "5fad70ee4fca4a3869d522e17300713a68baf2a32f894eb2409bf7042b442ebe"
+        }
+      ],
+      "tensors": 744,
+      "lora_tensors": 720,
+      "full_module_tensors": 24,
+      "dtypes": [
+        "BF16",
+        "F32"
+      ],
+      "tensors_sha256": "ef45f5121f93083d6c48f02fd6b363089c3d1eea6b7f2850b06d9e4ee8240ef5"
+    },
+    "3": {
+      "dir": "weights/releases/bundle-001/qwen3vl_strip/f3",
+      "files": [
+        {
+          "name": "adapter_model.safetensors",
+          "bytes": 731878144,
+          "sha256": "5f45686d94b3914ca5717e025e400025fea5aa6d00ee9aac6d4db29907d15889"
+        },
+        {
+          "name": "adapter_config.json",
+          "bytes": 1838,
+          "sha256": "069aae4c4abd2f5a1d391cd883287ca25ec0514993f7dd3268b3dffb5bd92005"
+        },
+        {
+          "name": "README.md",
+          "bytes": 2400,
+          "sha256": "4bdbbe0abb3e34e9a2faa55a927dfdd836b899d1f08fea0f7bd927f94dfc40fc"
+        }
+      ],
+      "tensors": 744,
+      "lora_tensors": 720,
+      "full_module_tensors": 24,
+      "dtypes": [
+        "BF16",
+        "F32"
+      ],
+      "tensors_sha256": "55d0b308cee88fc2392978bcccd5338e704b16fd97b988e64cf78acb99f80135"
+    },
+    "4": {
+      "dir": "weights/releases/bundle-001/qwen3vl_strip/f4",
+      "files": [
+        {
+          "name": "adapter_model.safetensors",
+          "bytes": 731878144,
+          "sha256": "4228f14dac09e10c2ebaa3db9c98a68e16238103a6619ac5d3ba08128ee16912"
+        },
+        {
+          "name": "adapter_config.json",
+          "bytes": 1838,
+          "sha256": "069aae4c4abd2f5a1d391cd883287ca25ec0514993f7dd3268b3dffb5bd92005"
+        },
+        {
+          "name": "README.md",
+          "bytes": 2400,
+          "sha256": "bf5b9b4bd1e1edbd8e7d85827ba3e8bf0268b3ad1635bd898efa18151f1e2708"
+        }
+      ],
+      "tensors": 744,
+      "lora_tensors": 720,
+      "full_module_tensors": 24,
+      "dtypes": [
+        "BF16",
+        "F32"
+      ],
+      "tensors_sha256": "05ba1213b4989728513575c80b7daf81dca35ca4d39d545b01c479befee0def8"
+    }
+  },
+  "loader": {
+    "code": "models/qwen3vl/model.py",
+    "recipe": "configs/recipes/qwen3vl_strip.yaml",
+    "merge": false,
+    "base_load": "FastVisionModel.from_pretrained(load_in_4bit=True)",
+    "adapter_load": "FastVisionModel.get_peft_model + set_peft_model_state_dict (bit-for-bit check)",
+    "lora": {
+      "rank": 32,
+      "alpha": 32,
+      "dropout": 0,
+      "bias": "none"
+    },
+    "full_modules": [
+      "model.visual.merger",
+      "model.visual.deepstack_merger_list.0",
+      "model.visual.deepstack_merger_list.1",
+      "model.visual.deepstack_merger_list.2"
+    ],
+    "full_module_dtype": "bfloat16",
+    "processor": "base"
+  }
+}
